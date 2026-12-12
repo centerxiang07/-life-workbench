@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>人生工作台</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="工作台">
+<meta name="theme-color" id="tc" content="#eef1f4">
+<style>
+:root{--bg:#eef1f4;--card:#fff;--tx:#1b2430;--tx2:#5d6b7a;--bd:#dde3ea;--ac:#4254d6;--acx:var(--ac);--acs:color-mix(in srgb,var(--ac) 11%,var(--card));--ok:#1f8a5b;--er:#c23b2a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){--bg:#11161c;--card:#1a222b;--tx:#e8edf2;--tx2:#9aa7b5;--bd:#2a3541;--acx:color-mix(in srgb,var(--ac) 68%,#fff);--ok:#4cc38a;--er:#ff8f7f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11161c;--card:#1a222b;--tx:#e8edf2;--tx2:#9aa7b5;--bd:#2a3541;--acx:color-mix(in srgb,var(--ac) 68%,#fff);--ok:#4cc38a;--er:#ff8f7f;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg);scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0 auto;max-width:600px;padding:12px 16px calc(96px + env(safe-area-inset-bottom,0px));background:var(--bg);color:var(--tx);font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acx);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;padding:8px 2px 14px}
+.dt{display:flex;align-items:baseline;gap:10px}
+.dd{font-size:52px;line-height:1;font-weight:600;letter-spacing:-1px}
+.dm{font-size:15px;color:var(--tx2)}
+.chip{background:var(--acs);color:var(--acx);font-size:13px;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.ttl{font-size:26px;font-weight:600;padding:8px 2px 2px}
+.sub{font-size:14px;color:var(--tx2);padding:0 2px 14px}
+.slots{display:flex;gap:8px;margin:0 2px 6px}
+.slots i{flex:1;height:10px;border-radius:5px;border:1.5px dashed var(--bd)}
+.slots i.p{border:none;background:color-mix(in srgb,var(--ac) 28%,var(--card))}
+.slots i.f{border:none;background:var(--ac)}
+.sl{font-size:13px;color:var(--tx2);padding:0 2px 16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.task{display:flex;gap:14px;align-items:flex-start}
+.chk{flex:none;width:36px;height:36px;border-radius:50%;border:2px solid var(--bd);background:var(--bg);padding:0;display:grid;place-items:center;cursor:pointer;transition:background .15s,border-color .15s}
+.chk svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+.done .chk{background:var(--ok);border-color:var(--ok)}
+.done .chk svg{opacity:1}
+.b{flex:1;min-width:0}
+.t{font-weight:500;word-break:break-word}
+.s{font-size:14px;color:var(--tx2);word-break:break-word}
+.done .t{text-decoration:line-through;color:var(--tx2)}
+.ic{flex:none;width:40px;height:40px;margin:-6px -8px 0 0;border:none;background:none;color:var(--tx2);font-size:22px;border-radius:10px;cursor:pointer}
+.ic:active,.btn2:active,.lnk:active{background:var(--acs)}
+.lb{font-size:14px;font-weight:500;margin-bottom:8px}
+input[type=text],textarea{width:100%;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;font-size:16px}
+input[type=text]+input[type=text]{margin-top:8px}
+textarea{min-height:104px;resize:vertical;line-height:1.6}
+.btn{display:block;width:100%;margin-top:12px;min-height:48px;border:none;border-radius:12px;background:var(--ac);color:#fff;font-size:16px;font-weight:500;cursor:pointer}
+.btn:active{filter:brightness(.9)}
+.btn2{min-height:44px;padding:0 16px;border:1px solid var(--bd);border-radius:12px;background:var(--card);font-size:15px;cursor:pointer}
+.btn2.acc{color:var(--acx);border-color:color-mix(in srgb,var(--ac) 40%,var(--bd))}
+.lnk{min-height:44px;padding:0 6px;border:none;background:none;color:var(--acx);font-size:14px;border-radius:10px;cursor:pointer}
+.dng{color:var(--er)}
+.er{color:var(--er);font-size:13px;margin-top:6px;min-height:1px}
+.mut{color:var(--tx2);font-size:14px}
+.empty{text-align:center;color:var(--tx2);font-size:14px;padding:22px 12px;border:1.5px dashed var(--bd);border-radius:16px;margin-bottom:10px}
+.h{font-size:13px;color:var(--tx2);margin:20px 2px 8px}
+.row{display:flex;gap:10px;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px 10px;text-align:center}
+.stat b{display:block;font-size:24px;line-height:1.3;font-weight:600}
+.stat span{font-size:12px;color:var(--tx2)}
+.mh{font-size:13px;color:var(--tx2);margin:18px 2px 8px;font-weight:500}
+details.dy{padding:0}
+details.dy summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;min-height:52px;cursor:pointer}
+details.dy summary::-webkit-details-marker{display:none}
+.dl{font-weight:500}
+.dr{font-size:13px;color:var(--tx2)}
+details[open] .dr{color:var(--acx)}
+.db{padding:0 16px 8px;border-top:1px solid var(--bd)}
+.hr{display:flex;gap:10px;padding:10px 0 0}
+.hr .ok{color:var(--ok);width:16px;flex:none}
+.hr .no{color:var(--tx2);width:16px;flex:none}
+.nb{margin-top:12px}
+.nb b{font-size:13px;color:var(--tx2);font-weight:500}
+.nb p{white-space:pre-wrap;word-break:break-word;font-size:15px}
+.seg{display:flex;background:var(--bg);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;min-height:40px;border:none;background:none;border-radius:9px;font-size:15px;color:var(--tx2);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--tx);font-weight:500;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.sw{display:flex;gap:12px;flex-wrap:wrap}
+.sw button{width:44px;height:44px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 2px var(--bd);cursor:pointer;padding:0}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--tx)}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--bd);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+.tabs button{border:none;background:none;color:var(--tx2);font-size:11px;padding:2px 0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tabs .pl{width:52px;height:30px;border-radius:15px;display:grid;place-items:center;position:relative}
+.tabs svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs button[aria-current=page]{color:var(--acx);font-weight:500}
+.tabs button[aria-current=page] .pl{background:var(--acs)}
+.tabs em{position:absolute;top:-2px;right:6px;min-width:16px;height:16px;border-radius:8px;background:var(--ac);color:#fff;font-size:10px;font-style:normal;line-height:16px;text-align:center;padding:0 4px}
+#toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));transform:translate(-50%,10px);background:var(--tx);color:var(--bg);font-size:14px;padding:9px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:90%}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav class="tabs" id="tabs" aria-label="主导航"></nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+'use strict';
+var KEY='lifewb:v1',canSave=true,tab='today',pending='',note='';
+var ACC=[['靛蓝','#4254d6'],['松绿','#1f7a6b'],['朱红','#c8412b'],['琥珀','#a86b0a'],['紫藤','#7248c0'],['石墨','#3a4350']];
+var S={inbox:[],days:{},settings:{theme:'auto',accent:'#4254d6'}};
+var W=['日','一','二','三','四','五','六'];
+var IC={
+ today:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 9.5"/>',
+ eve:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',
+ inbox:'<path d="M4 13l2-7h12l2 7v5H4z"/><path d="M4 13h5l1 2h4l1-2h5"/>',
+ hist:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ set:'<path d="M5 8h9M18 8h1M5 16h1M10 16h9"/><circle cx="16" cy="8" r="2"/><circle cx="8" cy="16" r="2"/>'
+};
+try{
+  var raw=localStorage.getItem(KEY);
+  if(raw){var p=JSON.parse(raw);if(p&&typeof p==='object'){
+    S.inbox=Array.isArray(p.inbox)?p.inbox:[];
+    S.days=(p.days&&typeof p.days==='object')?p.days:{};
+    if(p.settings&&typeof p.settings==='object'){S.settings.theme=p.settings.theme||'auto';S.settings.accent=p.settings.accent||'#4254d6'}
+  }}
+}catch(e){canSave=false}
+function save(){if(!canSave)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){canSave=false;toast('无法保存到本机，请先去设置里导出备份')}}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function pad(n){return n<10?'0'+n:''+n}
+function key(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function now4(){return new Date(Date.now()-4*3600*1000)}
+function today(){return key(now4())}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function getDay(k){return S.days[k]||{tasks:[],did:'',stuck:''}}
+function ensure(k){if(!S.days[k])S.days[k]={tasks:[],did:'',stuck:''};if(!S.days[k].tasks)S.days[k].tasks=[];return S.days[k]}
+function has(x){var d=S.days[x];return !!d&&((d.tasks||[]).length>0||!!(d.did&&d.did.trim())||!!(d.stuck&&d.stuck.trim()))}
+function counts(k){var d=S.days[k];if(!d)return false;return (d.tasks||[]).some(function(t){return t.done})||!!(d.did&&d.did.trim())||!!(d.stuck&&d.stuck.trim())}
+function streak(){var n=0,d=now4();if(!counts(key(d)))d.setDate(d.getDate()-1);while(counts(key(d))){n++;d.setDate(d.getDate()-1)}return n}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove('on')},2000)}
+function apply(){
+  var r=document.documentElement;
+  if(S.settings.theme==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',S.settings.theme);
+  r.style.setProperty('--ac',S.settings.accent);
+  setTimeout(function(){var bg=getComputedStyle(r).getPropertyValue('--bg').trim();if(bg)document.getElementById('tc').setAttribute('content',bg)},0);
+}
+
+function rToday(){
+  var k=today(),ts=getDay(k).tasks||[],n=now4(),st=streak(),dn=ts.filter(function(t){return t.done}).length,i,h;
+  h='<header class="hd"><div class="dt"><span class="dd">'+n.getDate()+'</span><span class="dm">'+(n.getMonth()+1)+'月 周'+W[n.getDay()]+'</span></div><div class="chip">'+(st>0?'连续 '+st+' 天':'今天开始')+'</div></header>';
+  h+='<div class="slots" role="img" aria-label="今日名额 '+ts.length+' / 3，已完成 '+dn+' 件">';
+  for(i=0;i<3;i++){var t=ts[i];h+='<i class="'+(t?(t.done?'f':'p'):'e')+'"></i>'}
+  h+='</div><p class="sl">今日名额 '+ts.length+' / 3，已完成 '+dn+' 件</p>';
+  if(!ts.length)h+='<div class="empty">先选一件今天最重要的事，写下 5 分钟内能开始的第一步</div>';
+  ts.forEach(function(t){
+    h+='<div class="card task'+(t.done?' done':'')+'"><button class="chk" data-a="toggle" data-id="'+esc(t.id)+'" aria-label="'+(t.done?'标为未完成':'标为完成')+'：'+esc(t.title)+'"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><div class="b"><div class="t">'+esc(t.title)+'</div><div class="s">第一步：'+esc(t.step)+'</div></div><button class="ic" data-a="deltask" data-id="'+esc(t.id)+'" aria-label="删除任务">×</button></div>';
+  });
+  if(ts.length<3){
+    h+='<div class="card"><div class="lb">添加第 '+(ts.length+1)+' 件</div><input type="text" id="nt" placeholder="要做的事" value="'+esc(pending)+'" autocomplete="off"><input type="text" id="ns" placeholder="第一步（5 分钟内能开始）" autocomplete="off"><p class="er" id="te"></p><button class="btn" data-a="addtask">添加到今天</button></div>';
+  }else{h+='<p class="mut" style="text-align:center;padding:6px 0">今天的 3 个名额已满，其余先放进收集箱</p>'}
+  var od=[];
+  Object.keys(S.days).filter(function(x){return x<k}).sort().reverse().slice(0,7).forEach(function(x){(S.days[x].tasks||[]).forEach(function(t){if(!t.done)od.push({k:x,t:t})})});
+  if(od.length){
+    h+='<p class="h">之前没完成的</p>';
+    od.forEach(function(o){h+='<div class="card"><div class="row"><div class="b"><div class="t">'+esc(o.t.title)+'</div><div class="s">第一步：'+esc(o.t.step)+'，'+esc(o.k)+'</div></div><button class="btn2 acc" data-a="carry" data-id="'+esc(o.t.id)+'" data-k="'+esc(o.k)+'">移到今天</button><button class="ic" data-a="dropold" data-id="'+esc(o.t.id)+'" data-k="'+esc(o.k)+'" aria-label="放弃这个任务">×</button></div></div>'});
+  }
+  document.getElementById('app').innerHTML=h;
+}
+function rEve(){
+  var d=getDay(today());
+  var h='<h1 class="ttl">晚间记录</h1><p class="sub">只记两件事，写下来就算完成</p>';
+  h+='<div class="card"><div class="lb">今天做了什么</div><textarea id="did" placeholder="哪怕只做了一点点，也写下来">'+esc(d.did||'')+'</textarea><div class="lb" style="margin-top:14px">卡在哪里</div><textarea id="stuck" placeholder="是什么让你没开始，或者没做完">'+esc(d.stuck||'')+'</textarea><p class="mut" id="sv" style="margin-top:8px">输入时自动保存</p></div>';
+  document.getElementById('app').innerHTML=h;
+}
+function rInbox(){
+  var h='<h1 class="ttl">收集箱</h1><p class="sub">想到什么先扔进来，不用马上处理</p>';
+  h+='<div class="card"><input type="text" id="ni" placeholder="想到什么，先扔进来" autocomplete="off"><p class="er" id="ie">'+esc(note)+'</p><button class="btn" data-a="additem">放进收集箱</button></div>';
+  if(!S.inbox.length)h+='<div class="empty">收集箱是空的。脑子里冒出的杂事，都先放到这里</div>';
+  S.inbox.forEach(function(it){h+='<div class="card"><div class="row"><div class="b t">'+esc(it.text)+'</div><button class="btn2 acc" data-a="totoday" data-id="'+esc(it.id)+'">放进今天</button><button class="ic" data-a="delitem" data-id="'+esc(it.id)+'" aria-label="删除">×</button></div></div>'});
+  document.getElementById('app').innerHTML=h;note='';
+}
+function dayHtml(k){
+  var e=S.days[k],ts=e.tasks||[],dn=ts.filter(function(t){return t.done}).length,dt=new Date(k+'T00:00:00');
+  var h='<details class="card dy"><summary><span class="dl">'+(dt.getMonth()+1)+'月'+dt.getDate()+'日 周'+W[dt.getDay()]+'</span><span class="dr">'+(ts.length?dn+' / '+ts.length+' 完成':'仅有记录')+'</span></summary><div class="db">';
+  ts.forEach(function(t){h+='<div class="hr"><span class="'+(t.done?'ok':'no')+'">'+(t.done?'✓':'○')+'</span><div><div>'+esc(t.title)+'</div><div class="s">第一步：'+esc(t.step)+'</div></div></div>'});
+  if(e.did&&e.did.trim())h+='<div class="nb"><b>做了什么</b><p>'+esc(e.did)+'</p></div>';
+  if(e.stuck&&e.stuck.trim())h+='<div class="nb"><b>卡在哪里</b><p>'+esc(e.stuck)+'</p></div>';
+  h+='<button class="lnk dng" data-a="delday" data-k="'+esc(k)+'">删除这一天</button></div></details>';
+  return h;
+}
+function histList(q){
+  q=(q||'').trim().toLowerCase();
+  var ks=Object.keys(S.days).filter(has).sort().reverse();
+  if(q)ks=ks.filter(function(k){var e=S.days[k];var s=(k+' '+(e.did||'')+' '+(e.stuck||'')+' '+(e.tasks||[]).map(function(t){return t.title+' '+t.step}).join(' ')).toLowerCase();return s.indexOf(q)>-1});
+  if(!ks.length)return '<div class="empty">'+(q?'没有找到相关记录':'还没有历史记录，完成第一天就会出现在这里')+'</div>';
+  var h='',cur='';
+  ks.forEach(function(k){var m=k.slice(0,4)+'年'+parseInt(k.slice(5,7),10)+'月';if(m!==cur){cur=m;h+='<h3 class="mh">'+m+'</h3>'}h+=dayHtml(k)});
+  return h;
+}
+function rHist(){
+  var lim=now4();lim.setDate(lim.getDate()-29);var lk=key(lim),days=0,done=0,all=0;
+  Object.keys(S.days).forEach(function(k){if(k>=lk&&has(k)){days++;(S.days[k].tasks||[]).forEach(function(t){all++;if(t.done)done++})}});
+  var rate=all?Math.round(done*100/all)+'%':'—';
+  var h='<h1 class="ttl">历史</h1><p class="sub">最近 30 天的情况，往下是全部记录</p>';
+  h+='<div class="stats"><div class="stat"><b>'+days+'</b><span>记录天数</span></div><div class="stat"><b>'+done+'</b><span>完成任务</span></div><div class="stat"><b>'+rate+'</b><span>完成率</span></div></div>';
+  h+='<input type="text" id="hq" placeholder="搜索任务、记录、卡点" autocomplete="off" aria-label="搜索历史"><div id="hl">'+histList('')+'</div>';
+  document.getElementById('app').innerHTML=h;
+}
+function rSet(){
+  var s=S.settings,h='<h1 class="ttl">设置</h1><p class="sub">外观和数据都由你自己掌控</p>';
+  h+='<div class="card"><div class="lb">外观</div><div class="seg">';
+  [['auto','跟随系统'],['light','浅色'],['dark','深色']].forEach(function(x){h+='<button data-a="theme" data-id="'+x[0]+'" aria-pressed="'+(s.theme===x[0])+'">'+x[1]+'</button>'});
+  h+='</div><div class="lb" style="margin-top:16px">主题色</div><div class="sw">';
+  ACC.forEach(function(x){h+='<button data-a="accent" data-id="'+x[1]+'" style="background:'+x[1]+'" aria-label="'+x[0]+'" aria-pressed="'+(s.accent===x[1])+'"></button>'});
+  h+='</div></div>';
+  if(!canSave)h+='<div class="card"><p class="er" style="margin:0">当前无法保存到本机，请先导出备份，避免丢失。</p></div>';
+  h+='<div class="card"><div class="lb">备份</div><p class="mut">数据只存在这台设备的这个浏览器里。建议每周备份一次，保存到备忘录或网盘。</p><button class="btn" data-a="dl">下载备份文件</button><button class="btn2" style="width:100%;margin-top:8px" data-a="copy">复制全部数据</button></div>';
+  h+='<div class="card"><div class="lb">恢复</div><p class="mut">选择之前导出的备份文件，或粘贴内容。会覆盖当前数据。</p><input type="file" id="fi" accept=".json,application/json" style="margin-top:10px;width:100%"><textarea id="im" placeholder="或把导出的内容粘贴到这里" style="margin-top:10px"></textarea><p class="er" id="ime"></p><button class="btn2 acc" style="width:100%;margin-top:8px" data-a="import">从粘贴内容恢复</button></div>';
+  h+='<div class="card"><div class="lb">清空数据</div><p class="mut">删除这台设备上的全部任务和记录，无法撤销。</p><button class="lnk dng" data-a="wipe" style="margin-top:6px">清空全部数据</button></div>';
+  document.getElementById('app').innerHTML=h;
+}
+function rTabs(){
+  var L=[['today','今日','today'],['eve','晚间','eve'],['inbox','收集箱','inbox'],['hist','历史','hist'],['set','设置','set']],b='';
+  L.forEach(function(x){b+='<button data-a="tab" data-id="'+x[0]+'"'+(x[0]===tab?' aria-current="page"':'')+'><span class="pl"><svg viewBox="0 0 24 24" aria-hidden="true">'+IC[x[2]]+'</svg>'+(x[0]==='inbox'&&S.inbox.length?'<em>'+S.inbox.length+'</em>':'')+'</span>'+x[1]+'</button>'});
+  document.getElementById('tabs').innerHTML=b;
+}
+function setTab(t){
+  tab=t;
+  if(t==='today')rToday();else if(t==='eve')rEve();else if(t==='inbox')rInbox();else if(t==='hist')rHist();else rSet();
+  rTabs();window.scrollTo(0,0);
+}
+function getJSON(){return JSON.stringify(S)}
+function importText(txt){
+  var er=document.getElementById('ime');
+  try{
+    var o=JSON.parse(txt);
+    if(!o||typeof o!=='object'||!o.days||typeof o.days!=='object')throw 0;
+    try{localStorage.setItem(KEY+':prev',JSON.stringify(S))}catch(x){}
+    S.inbox=Array.isArray(o.inbox)?o.inbox:[];S.days=o.days;
+    if(o.settings&&typeof o.settings==='object'){S.settings.theme=o.settings.theme||S.settings.theme;S.settings.accent=o.settings.accent||S.settings.accent}
+    canSave=true;save();apply();setTab('today');toast('已恢复');
+  }catch(x){if(er)er.textContent='内容格式不对，请使用完整的备份内容'}
+}
+document.addEventListener('click',function(e){
+  var el=e.target.closest('[data-a]');if(!el)return;
+  var a=el.getAttribute('data-a'),id=el.getAttribute('data-id'),k=today(),d;
+  if(a==='tab'){setTab(id)}
+  else if(a==='toggle'){d=ensure(k);d.tasks.forEach(function(t){if(t.id===id)t.done=!t.done});save();setTab('today')}
+  else if(a==='deltask'){d=ensure(k);d.tasks=d.tasks.filter(function(t){return t.id!==id});save();setTab('today')}
+  else if(a==='addtask'){
+    var ti=document.getElementById('nt').value.trim(),st=document.getElementById('ns').value.trim(),er=document.getElementById('te');
+    if(!ti){er.textContent='先写要做的事';return}
+    if(!st){er.textContent='再写一个 5 分钟内能开始的第一步';return}
+    d=ensure(k);if(d.tasks.length>=3){er.textContent='今天已经排满 3 件';return}
+    d.tasks.push({id:uid(),title:ti,step:st,done:false});pending='';save();setTab('today');
+  }
+  else if(a==='carry'){
+    var kk=el.getAttribute('data-k');d=ensure(k);
+    if(d.tasks.length>=3){toast('今天的 3 个名额已满');return}
+    var src=S.days[kk];if(!src)return;var mv=null;
+    src.tasks=src.tasks.filter(function(t){if(t.id===id){mv=t;return false}return true});
+    if(mv)d.tasks.push(mv);save();setTab('today');
+  }
+  else if(a==='dropold'){var k2=el.getAttribute('data-k');if(S.days[k2])S.days[k2].tasks=S.days[k2].tasks.filter(function(t){return t.id!==id});save();setTab('today')}
+  else if(a==='additem'){
+    var v=document.getElementById('ni').value.trim();
+    if(!v){document.getElementById('ie').textContent='先写点什么';return}
+    S.inbox.unshift({id:uid(),text:v});save();setTab('inbox');
+  }
+  else if(a==='delitem'){S.inbox=S.inbox.filter(function(i){return i.id!==id});save();setTab('inbox')}
+  else if(a==='totoday'){
+    if(getDay(k).tasks.length>=3){note='今天已经排满 3 件，明天再安排';rInbox();return}
+    var it=S.inbox.filter(function(i){return i.id===id})[0];if(!it)return;
+    S.inbox=S.inbox.filter(function(i){return i.id!==id});pending=it.text;save();setTab('today');
+    setTimeout(function(){var s=document.getElementById('ns');if(s)s.focus()},50);
+  }
+  else if(a==='delday'){
+    var dk=el.getAttribute('data-k');
+    if(el.getAttribute('data-arm')!=='1'){el.setAttribute('data-arm','1');el.textContent='再点一次，确认删除';setTimeout(function(){el.removeAttribute('data-arm');el.textContent='删除这一天'},3000)}
+    else{delete S.days[dk];save();toast('已删除');rHist()}
+  }
+  else if(a==='theme'){S.settings.theme=id;save();apply();rSet()}
+  else if(a==='accent'){S.settings.accent=id;save();apply();rSet()}
+  else if(a==='dl'){
+    try{
+      var bl=new Blob([getJSON()],{type:'application/json'}),u=URL.createObjectURL(bl),l=document.createElement('a');
+      l.href=u;l.download='workbench-backup-'+today()+'.json';document.body.appendChild(l);l.click();l.remove();
+      setTimeout(function(){URL.revokeObjectURL(u)},4000);toast('已生成备份文件');
+    }catch(x){toast('下载失败，请改用“复制全部数据”')}
+  }
+  else if(a==='copy'){
+    try{navigator.clipboard.writeText(getJSON()).then(function(){toast('已复制，去粘贴保存即可')},function(){toast('复制失败，请改用下载备份文件')})}catch(x){toast('复制失败，请改用下载备份文件')}
+  }
+  else if(a==='import'){
+    var val=document.getElementById('im').value.trim(),er3=document.getElementById('ime');
+    if(!val){er3.textContent='先粘贴导出的内容，或选择备份文件';return}
+    importText(val);
+  }
+  else if(a==='wipe'){
+    if(el.getAttribute('data-arm')!=='1'){el.setAttribute('data-arm','1');el.textContent='再点一次，确认清空';setTimeout(function(){el.removeAttribute('data-arm');el.textContent='清空全部数据'},3000)}
+    else{S.inbox=[];S.days={};save();toast('已清空');setTab('today')}
+  }
+});
+document.addEventListener('input',function(e){
+  var id=e.target.id;
+  if(id==='did'||id==='stuck'){
+    var d=ensure(today());d.did=document.getElementById('did').value;d.stuck=document.getElementById('stuck').value;save();
+    var s=document.getElementById('sv');if(s)s.textContent='已保存';
+  }else if(id==='hq'){document.getElementById('hl').innerHTML=histList(e.target.value)}
+});
+document.addEventListener('change',function(e){
+  if(e.target.id==='fi'&&e.target.files&&e.target.files[0]){
+    var r=new FileReader();r.onload=function(){importText(String(r.result))};r.readAsText(e.target.files[0]);
+  }
+});
+apply();setTab('today');
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){navigator.serviceWorker.register('sw.js').catch(function(){})}
+})();
+</script>
+</body>
+</html>

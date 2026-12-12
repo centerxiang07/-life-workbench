@@ -1,0 +1,4 @@
+# 备份文件只放在你自己的设备或笔记里，不要提交到仓库
+workbench-backup-*.json
+*.backup
+.DS_Store
